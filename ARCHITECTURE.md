@@ -43,7 +43,7 @@ flowchart TB
   AuthMW --> Chat
   AuthMW --> MCP
   Chat --> Agent
-  Agent <-->|function calls / stream| Gemini
+  Agent <-->|function calls / stream + thoughtSignature| Gemini
   Agent <-->|loopback HTTP http://127.0.0.1:PORT/mcp| MCP
   REST --> Core
   MCP --> Core
