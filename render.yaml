@@ -1,0 +1,46 @@
+# Render Blueprint for Twiggy Genie (single Docker service + persistent SQLite disk)
+# NOTE: Persistent disks on Render require a paid plan (Starter or higher).
+# The Render free tier uses an ephemeral filesystem that wipes SQLite data on restart.
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: twiggy-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: DB_PATH
+        value: /var/data/twiggy_genie.db
+      - key: DATASET_DIR
+        value: /app/dataset/twiggy_genie_v1
+      - key: CLIENT_ORIGIN
+        sync: false # Set to your Render HTTPS URL, e.g. https://twiggy-genie.onrender.com
+      - key: GEMINI_API_KEY
+        sync: false # Set securely in Render Dashboard (never commit)
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: TOKEN_TTL_HOURS
+        value: "24"
+      - key: CONFIRMATION_TTL_SEC
+        value: "300"
+      - key: HIGH_VALUE_THRESHOLD_INR
+        value: "2000"
+      - key: DELIVERY_FEE_INR
+        value: "30"
+      - key: FREE_DELIVERY_THRESHOLD_INR
+        value: "500"
+      - key: TAX_RATE
+        value: "0.05"
+      - key: AVG_DELIVERY_SPEED_KMH
+        value: "25"
+      - key: FALLBACK_TRAVEL_MINUTES
+        value: "15"

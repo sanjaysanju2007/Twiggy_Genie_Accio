@@ -1,0 +1,17 @@
+node_modules
+**/node_modules
+dist
+**/dist
+.env
+.env.*
+!.env.example
+data
+server/data
+*.db
+*.db-wal
+*.db-shm
+reports
+*.log
+.git
+.gitignore
+*.zip

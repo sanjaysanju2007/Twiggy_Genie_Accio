@@ -1,0 +1,32 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Genie – AI-powered food ordering platform using MCP (India AI Open Round 2)",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "build": "npm --workspace server run build && npm --workspace client run build",
+    "build:server": "npm --workspace server run build",
+    "build:client": "npm --workspace client run build",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "start": "npm --workspace server run start",
+    "seed": "npm --workspace server run seed",
+    "test:phase1": "npm --workspace server run test:phase1",
+    "test:phase2": "npm --workspace server run test:phase2",
+    "test:phase3": "npm --workspace server run test:phase3",
+    "test:phase4": "npm --workspace server run test:phase4",
+    "test:guardrails": "npm --workspace server run test:guardrails",
+    "test:evaluation": "npm --workspace server run test:evaluation",
+    "eval:mock": "npm --workspace server run eval:mock",
+    "eval:live": "npm --workspace server run eval:live",
+    "test": "npm --workspace server run test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
